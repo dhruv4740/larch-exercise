@@ -34,6 +34,10 @@ export type LandingPage = {
   howItWorks?: { heading: string; steps: { title: string; body: string }[] };
   examples?: { heading: string; items: { monthly: number; yearly: number }[]; note: string };
   faqGroups?: { heading: string; items: Faq[] }[];
+  /** ISO date (YYYY-MM-DD) of the last content change. Shown on the page and used as dateModified and sitemap lastmod. */
+  updated?: string;
+  /** Short name for the breadcrumb. Defaults to the capitalised slug. */
+  breadcrumbName?: string;
   /** Heading of the closing call to action. */
   finalCtaTitle?: string;
 };
@@ -72,6 +76,10 @@ export function parseLandingPage(raw: unknown, file: string): LandingPage {
     typeof value === "string" && value.trim() ? value : fail(field, "must be a non-empty string");
   const num = (value: unknown, field: string): number =>
     typeof value === "number" && Number.isFinite(value) ? value : fail(field, "must be a number");
+  const isoDate = (value: unknown, field: string): string =>
+    typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
+      ? value
+      : fail(field, "must be a date like 2026-12-05");
   const faqItems = (value: unknown, field: string): Faq[] =>
     list(value, field).map((v, index) => {
       const faq = object(v, `${field}[${index}]`, ["question", "answer"]);
@@ -79,7 +87,7 @@ export function parseLandingPage(raw: unknown, file: string): LandingPage {
     });
   const list = (value: unknown, field: string): unknown[] => (Array.isArray(value) ? value : fail(field, "must be a list"));
 
-  const root = object(raw, "(root)", ["slug", "seo", "hero", "benefits", "faqs", "facts", "howItWorks", "examples", "faqGroups", "finalCtaTitle"]);
+  const root = object(raw, "(root)", ["slug", "seo", "hero", "benefits", "faqs", "facts", "howItWorks", "examples", "faqGroups", "finalCtaTitle", "updated", "breadcrumbName"]);
   const slug = text(root.slug, "slug");
   if (`${slug}.json` !== file) fail("slug", `must match the file name (${file})`);
 
@@ -153,5 +161,12 @@ export function parseLandingPage(raw: unknown, file: string): LandingPage {
             return { heading: text(g.heading, `faqGroups[${i}].heading`), items: faqItems(g.items, `faqGroups[${i}].items`) };
           }),
     finalCtaTitle: root.finalCtaTitle === undefined ? undefined : text(root.finalCtaTitle, "finalCtaTitle"),
+    updated: root.updated === undefined ? undefined : isoDate(root.updated, "updated"),
+    breadcrumbName: root.breadcrumbName === undefined ? undefined : text(root.breadcrumbName, "breadcrumbName"),
   };
+}
+
+/** Short page name for the breadcrumb. */
+export function breadcrumbName(page: LandingPage): string {
+  return page.breadcrumbName ?? page.slug.charAt(0).toUpperCase() + page.slug.slice(1);
 }

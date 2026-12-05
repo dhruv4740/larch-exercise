@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GoalButton } from "@/components/goals/GoalButton";
 import { Benefits } from "@/components/sections/Benefits";
 import { Examples } from "@/components/sections/Examples";
@@ -7,7 +8,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { GoalSteps } from "@/components/sections/GoalSteps";
 import { Hero } from "@/components/sections/Hero";
 import { WaitlistButton } from "@/components/waitlist/WaitlistButton";
-import type { LandingPage } from "@/lib/landing-pages";
+import { breadcrumbName, type LandingPage } from "@/lib/landing-pages";
 
 /** Draws a landing page from its content file. */
 export function LandingPageTemplate({ page }: { page: LandingPage }) {
@@ -16,6 +17,17 @@ export function LandingPageTemplate({ page }: { page: LandingPage }) {
     goal ? <GoalButton label={label} trackId={`${page.slug}_${id}_set_goal`} /> : <WaitlistButton label={label} trackId={`${page.slug}_${id}_join_waitlist`} />;
   return (
     <>
+      <nav aria-label="Breadcrumb" className="bg-cream-50 text-xs text-ink-600">
+        <ol className="mx-auto flex max-w-6xl items-center gap-2 px-6 py-3">
+          <li>
+            <Link href="/" data-track="breadcrumb_home" className="underline-offset-2 hover:underline">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page">{breadcrumbName(page)}</li>
+        </ol>
+      </nav>
       <Hero
         kicker={page.hero.kicker}
         headline={page.hero.headline}
@@ -32,6 +44,13 @@ export function LandingPageTemplate({ page }: { page: LandingPage }) {
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
+            {page.updated ? (
+              <p className="mt-4 text-sm text-ink-600">
+                <time dateTime={page.updated}>
+                  Updated {new Date(`${page.updated}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+                </time>
+              </p>
+            ) : null}
           </div>
         </section>
       ) : null}

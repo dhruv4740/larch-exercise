@@ -5,6 +5,7 @@ import { site } from "@/config/site";
 const LINKS = [
   { href: "/", label: "Home", track: "footer_home" },
   { href: "/#how-it-works", label: "How it works", track: "footer_how_it_works" },
+  { href: "/lp/goals", label: "Monthly savings goals", track: "footer_goals" },
   { href: "/lp/students", label: "For students", track: "footer_for_students" },
   { href: "/#faq", label: "FAQ", track: "footer_faq" },
 ];
