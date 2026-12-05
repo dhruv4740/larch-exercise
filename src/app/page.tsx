@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name} · ${site.tagline}` },
   description: site.description,
   alternates: { canonical: "/" },
+  // A page-level openGraph replaces the layout's, so repeat its fields and add the URL.
+  openGraph: { type: "website", siteName: site.name, locale: "en_US", url: "/" },
 };
 
 const structuredData = [

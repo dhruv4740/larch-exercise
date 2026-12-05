@@ -46,16 +46,43 @@ Both pixels load on every page (Meta `8888888888888888`, Reddit `a2_larchintervi
 
 ## SEO and GEO
 
-Goals page (`/lp/goals`, content in `src/content/landing-pages/goals.json`):
+SEO here means ranking in classic search. GEO (generative engine optimisation) means being quotable by AI answer engines such as ChatGPT search, Perplexity, Copilot and Google's AI answers. Most of the work serves both.
 
-- **Title and description.** "Automatic savings app: set a monthly savings goal · Larch" (57 characters) leads with the words people search for. The description is under 160 characters and says what happens and the $25 to $2,000 range.
-- **Canonical, Open Graph, sitemap.** Come from the existing landing page route, so the new page gets them without extra code. The sitemap is built from the content folder, so `/lp/goals` appears automatically.
-- **Structured data.** JSON-LD `WebPage`, `BreadcrumbList` (Home → Goals) and `FAQPage` with every question and answer. Rich results for search, and a clean question/answer source for AI answer engines (the GEO part).
-- **Answers in the HTML.** The FAQ answers are rendered on the server, not loaded on click, so crawlers and AI tools read them even when collapsed.
-- **Plain facts near the top.** A short facts list (amounts, how often money moves, how to pause) states the key numbers in sentences an AI tool can quote directly.
-- **Examples table.** The $50 / $200 / $500 examples are a real `<table>` with a caption, not a picture, so they can be read and quoted.
-- **One `h1`, ordered headings, labelled fields.** The popup fields have visible labels and the errors are announced (`role="alert"`). It can be used with the keyboard (Escape closes it, focus moves into it).
-- **Speed.** No new libraries. The pixel scripts load async after the page renders, so they don't block the first paint.
+**On the page (`/lp/goals`, content in `src/content/landing-pages/goals.json`)**
+
+- **Title and description.** "Automatic savings app: set a monthly savings goal · Larch" (57 characters) leads with the words people search for. The description (145 characters) says what happens and gives the $25 to $2,000 range. The H1 and the copy stay exactly as GOALS_PAGE_COPY.md has them; I chose not to rewrite the headline for keywords.
+- **One `h1`, ordered headings, a real `<table>`.** The $50 / $200 / $500 examples are an HTML table with a caption, not an image, so crawlers and AI tools can read and quote them.
+- **Plain facts near the top.** A short facts list (amounts, how often money moves, what happens in a tight month, how to pause) uses self-contained sentences an AI answer can lift as they are.
+- **Answers in the HTML.** FAQ answers are rendered on the server and only hidden, never fetched on click, so a crawler sees all 20 of them.
+- **Visible breadcrumb and freshness.** "Home / Goals" at the top, and an "Updated 5 December 2026" `<time>` element. The date comes from the content file's `updated` field, not the build time, so it only changes when the content does.
+- **Internal link.** The home footer links to `/lp/goals` ("Monthly savings goals"), so the new page isn't an orphan.
+
+**Structured data (JSON-LD)**
+
+- One linked `@graph` per page: `Organization` (`/#organization`) → `WebSite` (`/#website`) → `WebPage` (`/lp/goals#webpage`) with `BreadcrumbList` and `FAQPage`, joined by `@id` references. Search engines then read it as one entity rather than separate blocks. The home page has `Organization`, `WebSite` and its own `FAQPage`.
+- `dateModified` on the `WebPage` uses the same `updated` field.
+- Google stopped showing FAQ rich results for all sites on 7 May 2026, so the Rich Results Test now reports only the breadcrumb. I kept `FAQPage` anyway: it costs nothing and gives AI engines clean question and answer pairs.
+- I didn't add `Product`, `Review` or `HowTo` markup. Larch is made up, so ratings or a product offer would be false, and `HowTo` rich results are gone.
+
+**Crawlers and AI engines**
+
+- `robots.txt` allows everything except `/api/` and names the AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended), so no blanket rule shuts them out by accident.
+- `/llms.txt` is a plain-text summary of the site: what Larch is, a note that it's fictional, the pages, the Goals facts and every FAQ. It's built from the same content files, so it can't drift from the pages.
+- `/sitemap.xml` is built from the content folder. `/lp/goals` carries a `lastmod` from its `updated` field; pages with no real date get none rather than a fake one.
+
+**Sharing**
+
+- Each landing page gets its own 1200×630 Open Graph and Twitter image, drawn at build time from the page's headline, plus `og:url`, `og:locale` and `summary_large_image`.
+
+**Search engines**
+
+- **Google Search Console.** The site is verified with an HTML file in `public/`. The sitemap has been submitted; Google read it and found 3 pages. Indexing requests hit the daily quota, so they can be retried tomorrow; the sitemap already queues the pages.
+- **Bing Webmaster Tools.** Verified with the `msvalidate.01` meta tag in `layout.tsx`, and the sitemap is submitted. Bing's index also powers ChatGPT search and Copilot, which matters for GEO.
+- Vercel only adds `noindex` to preview deployments. The production URL has no `X-Robots-Tag` and no robots meta tag, so it's indexable.
+
+**Speed**
+
+- No new libraries. The pixel scripts load after the page renders, so they don't block the first paint. PageSpeed Insights (mobile) on `/lp/goals` scores above 96 in all four categories.
 
 ## Tests
 
@@ -65,6 +92,7 @@ Goals page (`/lp/goals`, content in `src/content/landing-pages/goals.json`):
 - `__tests__/amount.test.ts`: `1,500`, `$75`, ` 200 ` accepted; `abc`, `10`, `5000` rejected with the exact copy messages.
 - `__tests__/waitlist-pixels.test.tsx`: a valid join fires Lead once on each pixel with 5 USD and an event ID; an invalid email fires nothing; the header, hero and final buttons log their own names; a repeat logs `count 2`.
 - `__tests__/goals-page.test.tsx`: the h1; the button opens the popup; `$1,500` fires Lead on both pixels with the number 1500 and shows the success state; a bad amount shows the error and fires nothing; the title, description and canonical; JSON-LD with FAQPage and BreadcrumbList.
+- `__tests__/seo.test.ts`: robots blocks `/api/` and names the AI crawlers; `/llms.txt` has the brand, the Goals page and the FAQ; the home FAQPage; one linked `@graph` on landing pages; the breadcrumb and updated date render; sitemap `lastmod` only where a real date exists; the Open Graph basics.
 
 Not unit tested: the guard that stops React StrictMode in dev from logging the first page view twice. I checked it in the browser.
 
@@ -74,4 +102,6 @@ Not unit tested: the guard that stops React StrictMode in dev from logging the f
 - Consent banner and gating of pixels for EU visitors.
 - Send events to a real store (PostHog or BigQuery) instead of logs, and build a funnel: landing → popup open → submit → valid.
 - A/B test the Goals headline and the default amount shown in the popup.
+- Retry Search Console "Request indexing" for `/` and `/lp/goals` once the daily quota resets, then watch the Pages and AI Performance (Bing) reports.
+- Move to a custom domain: a `vercel.app` subdomain carries no brand authority.
 - Playwright end-to-end test that checks the real network requests to facebook.com/tr and the Reddit pixel.

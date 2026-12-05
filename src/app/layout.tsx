@@ -44,6 +44,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Bing Webmaster Tools ownership check. Google is verified by public/google90ff253e533bd744.html.
+  verification: {
+    other: { "msvalidate.01": "B27EF41E27BFBF4D3459EC0E156589A0" },
+  },
 };
 
 export const viewport: Viewport = {
