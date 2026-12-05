@@ -8,6 +8,7 @@ import { Promises } from "@/components/sections/Promises";
 import { WaitlistButton } from "@/components/waitlist/WaitlistButton";
 import { site } from "@/config/site";
 import { homeFaqs } from "@/content/home";
+import { faqPageSchema } from "@/lib/faq-schema";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} · ${site.tagline}` },
@@ -29,6 +30,7 @@ const structuredData = [
     name: site.name,
     url: site.url,
   },
+  faqPageSchema(homeFaqs),
 ];
 
 export default function HomePage() {

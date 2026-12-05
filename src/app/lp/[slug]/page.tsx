@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { LandingPageTemplate } from "@/components/landing/LandingPageTemplate";
 import { site } from "@/config/site";
+import { faqPageSchema } from "@/lib/faq-schema";
 import { getLandingPage, getLandingPages } from "@/lib/landing-pages";
 
 // Every landing page is built ahead of time from src/content/landing-pages. Unknown slugs are a 404.
@@ -48,15 +49,7 @@ export default async function LandingPageRoute({ params }: PageProps<"/lp/[slug]
     },
   ];
   if (faqs.length > 0) {
-    structuredData.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    });
+    structuredData.push(faqPageSchema(faqs));
   }
   return (
     <>
