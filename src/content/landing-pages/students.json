@@ -1,0 +1,46 @@
+{
+  "slug": "students",
+  "seo": {
+    "title": "Save from every paycheck, built for students",
+    "description": "Larch moves what you can spare from each paycheck into savings and never touches the cushion you keep in checking. Made for part-time jobs and uneven pay.",
+    "showInGoogle": true
+  },
+  "hero": {
+    "kicker": "For students",
+    "headline": "Save from every paycheck.",
+    "subtext": "Part-time shifts and uneven weeks. Larch saves what you can spare and never touches your cushion.",
+    "ctaLabel": "Join the waitlist",
+    "note": "Free while in beta. Leave anytime."
+  },
+  "benefits": {
+    "heading": "Made for pay that changes every week.",
+    "items": [
+      {
+        "title": "Works with uneven pay",
+        "body": "Larch looks at what actually lands each week, not a fixed amount you have to guess."
+      },
+      {
+        "title": "Your cushion comes first",
+        "body": "Pick the balance you want to keep. Larch only moves what sits above it."
+      },
+      {
+        "title": "Pull it back anytime",
+        "body": "Need the money for rent or books? Move it back to checking whenever you want."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Do I need a new bank account?",
+      "answer": "No. Larch works with the checking account you already have."
+    },
+    {
+      "question": "What if I have a slow week?",
+      "answer": "If your balance is at or below your cushion, Larch moves nothing that week."
+    },
+    {
+      "question": "How do I get my money back?",
+      "answer": "Move it back to checking from the app whenever you want."
+    }
+  ]
+}

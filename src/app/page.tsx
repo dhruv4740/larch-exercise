@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { FinalCta } from "@/components/sections/FinalCta";
+import { Hero } from "@/components/sections/Hero";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Promises } from "@/components/sections/Promises";
+import { WaitlistButton } from "@/components/waitlist/WaitlistButton";
+import { site } from "@/config/site";
+import { homeFaqs } from "@/content/home";
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.name} · ${site.tagline}` },
+  description: site.description,
+  alternates: { canonical: "/" },
+};
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+  },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={structuredData} />
+      <Hero
+        kicker="Savings on autopilot"
+        headline="Save the extra. Keep the cushion."
+        subtext="Larch watches your checking account and moves what you don't need into savings, while always keeping the cushion you choose."
+        action={<WaitlistButton />}
+        note="No new bank. Pause anytime."
+      />
+      <HowItWorks />
+      <Promises />
+      <FaqSection items={homeFaqs} />
+      <FinalCta />
+    </>
+  );
+}
