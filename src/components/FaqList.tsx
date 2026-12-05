@@ -24,6 +24,7 @@ export function FaqList({ items }: { items: Faq[] }) {
             <h3>
               <button
                 id={buttonId}
+                data-track={`faq_${item.question.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60)}`}
                 type="button"
                 aria-expanded={open}
                 aria-controls={panelId}

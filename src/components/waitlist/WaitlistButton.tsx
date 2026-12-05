@@ -58,7 +58,7 @@ function WaitlistDialog({ onClose, trackId }: { onClose: () => void; trackId: st
             We&apos;ll email <span className="font-medium text-ink-900">{joined}</span> when Larch opens.
           </p>
           {/* The form is gone, so put focus on the only action left. */}
-          <Button className="mt-8" full onClick={() => close("done")} autoFocus>
+          <Button className="mt-8" full data-track="waitlist_done" onClick={() => close("done")} autoFocus>
             Done
           </Button>
         </>
@@ -86,7 +86,7 @@ function WaitlistDialog({ onClose, trackId }: { onClose: () => void; trackId: st
               {error}
             </p>
           ) : null}
-          <Button type="submit" className="mt-8" full>
+          <Button type="submit" className="mt-8" full data-track="waitlist_save_my_spot">
             Save my spot
           </Button>
           <p className="mt-3 text-center text-[13px] text-ink-600">We&apos;ll only email you about the launch.</p>

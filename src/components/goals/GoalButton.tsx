@@ -84,7 +84,7 @@ function GoalDialog({ trackId, onClose }: { trackId: string; onClose: () => void
             ${saved.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(saved) ? 0 : 2, maximumFractionDigits: 2 })} a
             month. We&apos;ll email you when Goals opens.
           </p>
-          <Button className="mt-8" full onClick={() => close()} autoFocus>
+          <Button className="mt-8" full data-track="goal_done" onClick={() => close()} autoFocus>
             Done
           </Button>
         </>
@@ -135,7 +135,7 @@ function GoalDialog({ trackId, onClose }: { trackId: string; onClose: () => void
               {emailError}
             </p>
           ) : null}
-          <Button type="submit" className="mt-8" full>
+          <Button type="submit" className="mt-8" full data-track="goal_save_my_goal">
             Save my goal
           </Button>
         </form>

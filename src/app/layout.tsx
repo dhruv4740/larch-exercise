@@ -62,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TrackingProvider />
         <a
           href="#main"
+          data-track="skip_to_content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cream-50 focus:px-4 focus:py-2 focus:text-ink-900"
         >
           Skip to content

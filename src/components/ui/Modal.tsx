@@ -90,6 +90,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
         <div className="mt-2">{children}</div>
         <button
           type="button"
+          data-track="modal_close"
           onClick={() => onCloseRef.current("close_button")}
           aria-label="Close"
           className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-ink-600 transition-colors hover:bg-ink-900/5 focus-visible:outline-2 focus-visible:outline-forest-700"
