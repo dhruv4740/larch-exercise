@@ -1,6 +1,6 @@
 # Notes
 
-Live site: _(Vercel URL)_ · Repo: https://github.com/dhruv4740/larch-exercise
+Live site: https://larch-exercise.vercel.app · Repo: https://github.com/dhruv4740/larch-exercise
 
 ## How tracking works
 
