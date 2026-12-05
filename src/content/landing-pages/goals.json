@@ -1,0 +1,181 @@
+{
+  "slug": "goals",
+  "seo": {
+    "title": "Automatic savings app: set a monthly savings goal",
+    "description": "Larch Goals is an automatic savings app. Pick a monthly savings goal from $25 to $2,000 and Larch moves it to savings for you. Join the waitlist.",
+    "showInGoogle": true
+  },
+  "hero": {
+    "kicker": "Larch Goals",
+    "headline": "Pick a number. We'll save it.",
+    "subtext": "Tell Larch how much you want to save each month. It moves that amount for you and never dips into your cushion.",
+    "ctaLabel": "Set my goal",
+    "cta": "goal",
+    "note": "Free while in beta. Pause anytime."
+  },
+  "facts": [
+    "Larch Goals is a monthly savings goal for the checking account you already have.",
+    "You choose an amount from $25 to $2,000 a month.",
+    "Larch moves it to a savings account in your name, on your schedule (every payday, every week or once a month), and never takes your checking below the cushion you set.",
+    "If a month is tight, Larch moves what it safely can and tries again on your next scheduled day.",
+    "You can change or pause your goal anytime. During the beta, each person has one goal.",
+    "Goals is free while it's in beta, and it's in private beta now. People on the waitlist get access first.",
+    "Larch doesn't promise any interest."
+  ],
+  "howItWorks": {
+    "heading": "Three steps to a monthly savings goal.",
+    "steps": [
+      {
+        "title": "Pick your monthly goal",
+        "body": "Anything from $25 to $2,000."
+      },
+      {
+        "title": "Choose your cushion",
+        "body": "The balance you always want left in checking."
+      },
+      {
+        "title": "Larch does the rest",
+        "body": "It moves your goal to savings on your schedule."
+      }
+    ]
+  },
+  "benefits": {
+    "heading": "One number. No effort.",
+    "items": [
+      {
+        "title": "One number to choose",
+        "body": "Pick a monthly amount. Larch spreads it across your paydays, so it never leaves all at once."
+      },
+      {
+        "title": "Your cushion stays safe",
+        "body": "If the full amount would take you below your cushion, Larch moves less and tries again next time."
+      },
+      {
+        "title": "Change it anytime",
+        "body": "Raise it after a raise, lower it in a lean month. The new goal starts with the next move."
+      }
+    ]
+  },
+  "examples": {
+    "heading": "What a goal adds up to.",
+    "items": [
+      {
+        "monthly": 50,
+        "yearly": 600
+      },
+      {
+        "monthly": 200,
+        "yearly": 2400
+      },
+      {
+        "monthly": 500,
+        "yearly": 6000
+      }
+    ],
+    "note": "These are just the amounts you put away. Larch doesn't promise any interest."
+  },
+  "finalCtaTitle": "Pick a number. We'll save it.",
+  "faqs": [],
+  "faqGroups": [
+    {
+      "heading": "Getting started",
+      "items": [
+        {
+          "question": "What is Larch Goals?",
+          "answer": "Larch Goals lets you set a monthly savings amount. Larch moves that amount from your checking account to savings on your schedule and never takes you below your cushion."
+        },
+        {
+          "question": "How do I set a goal?",
+          "answer": "Pick an amount from $25 to $2,000 a month, choose your cushion and pick a schedule. Larch does the rest."
+        },
+        {
+          "question": "Do I need a new bank account?",
+          "answer": "No. Goals works with the checking account you already have."
+        },
+        {
+          "question": "When will Goals be available?",
+          "answer": "Goals is in private beta. Join the waitlist and we'll email you when it opens."
+        },
+        {
+          "question": "Does Goals cost anything?",
+          "answer": "Goals is free while it's in beta."
+        }
+      ]
+    },
+    {
+      "heading": "Your goal",
+      "items": [
+        {
+          "question": "How much can I save each month?",
+          "answer": "Any amount from $25 to $2,000 a month."
+        },
+        {
+          "question": "How much should I save each month?",
+          "answer": "Start with an amount you won't miss. You can begin at $25 and raise it whenever you're ready."
+        },
+        {
+          "question": "Can I change my goal later?",
+          "answer": "Yes. Change the amount anytime. The new amount applies from the next move."
+        },
+        {
+          "question": "Can I pause my goal?",
+          "answer": "Yes. Pause it anytime, and turn it back on when you're ready."
+        },
+        {
+          "question": "Can I have more than one goal?",
+          "answer": "Not yet. During the beta, each person has one monthly goal."
+        },
+        {
+          "question": "What does a goal add up to in a year?",
+          "answer": "Twelve times the monthly amount. $50 a month is $600 in a year, $200 a month is $2,400, and $500 a month is $6,000. These are just the amounts you put away."
+        }
+      ]
+    },
+    {
+      "heading": "Your cushion and your money",
+      "items": [
+        {
+          "question": "What is a cushion?",
+          "answer": "The balance you always want left in checking. Larch never moves money that would take you below it."
+        },
+        {
+          "question": "What if I can't hit my goal one month?",
+          "answer": "Larch moves what it safely can without going below your cushion, then tries again on your next scheduled day."
+        },
+        {
+          "question": "When does Larch move money?",
+          "answer": "On the schedule you pick: every payday, every week or once a month."
+        },
+        {
+          "question": "Where does my money go?",
+          "answer": "To a savings account in your name. Larch only moves money between your own accounts."
+        },
+        {
+          "question": "Can I get my money back?",
+          "answer": "Yes. Move it back to checking whenever you like."
+        },
+        {
+          "question": "Does Larch pay interest on my savings?",
+          "answer": "Larch doesn't promise any interest. Goals is about putting money away automatically."
+        }
+      ]
+    },
+    {
+      "heading": "Joining the waitlist",
+      "items": [
+        {
+          "question": "What do I need to join the waitlist?",
+          "answer": "Your email and the monthly amount you'd like to save."
+        },
+        {
+          "question": "What will you do with my email?",
+          "answer": "Only tell you when Goals opens. We don't share it."
+        },
+        {
+          "question": "Is Larch a real company?",
+          "answer": "No. Larch is made up for a hiring exercise, so nothing here is a real product or offer."
+        }
+      ]
+    }
+  ]
+}

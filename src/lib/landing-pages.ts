@@ -21,12 +21,21 @@ export type LandingPage = {
     subtext: string;
     ctaLabel: string;
     note?: string;
+    /** Which popup the main buttons open. Defaults to "waitlist". */
+    cta: "waitlist" | "goal";
   };
   benefits: {
     heading: string;
     items: { title: string; body: string }[];
   };
   faqs: Faq[];
+  /** Short plain-language facts, shown as a list near the top. */
+  facts?: string[];
+  howItWorks?: { heading: string; steps: { title: string; body: string }[] };
+  examples?: { heading: string; items: { monthly: number; yearly: number }[]; note: string };
+  faqGroups?: { heading: string; items: Faq[] }[];
+  /** Heading of the closing call to action. */
+  finalCtaTitle?: string;
 };
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "landing-pages");
@@ -61,15 +70,45 @@ export function parseLandingPage(raw: unknown, file: string): LandingPage {
   };
   const text = (value: unknown, field: string): string =>
     typeof value === "string" && value.trim() ? value : fail(field, "must be a non-empty string");
+  const num = (value: unknown, field: string): number =>
+    typeof value === "number" && Number.isFinite(value) ? value : fail(field, "must be a number");
+  const faqItems = (value: unknown, field: string): Faq[] =>
+    list(value, field).map((v, index) => {
+      const faq = object(v, `${field}[${index}]`, ["question", "answer"]);
+      return { question: text(faq.question, `${field}[${index}].question`), answer: text(faq.answer, `${field}[${index}].answer`) };
+    });
   const list = (value: unknown, field: string): unknown[] => (Array.isArray(value) ? value : fail(field, "must be a list"));
 
-  const root = object(raw, "(root)", ["slug", "seo", "hero", "benefits", "faqs"]);
+  const root = object(raw, "(root)", ["slug", "seo", "hero", "benefits", "faqs", "facts", "howItWorks", "examples", "faqGroups", "finalCtaTitle"]);
   const slug = text(root.slug, "slug");
   if (`${slug}.json` !== file) fail("slug", `must match the file name (${file})`);
 
   const seo = object(root.seo, "seo", ["title", "description", "showInGoogle"]);
-  const hero = object(root.hero, "hero", ["kicker", "headline", "subtext", "ctaLabel", "note"]);
+  const hero = object(root.hero, "hero", ["kicker", "headline", "subtext", "ctaLabel", "note", "cta"]);
+  if (hero.cta !== undefined && hero.cta !== "waitlist" && hero.cta !== "goal") fail("hero.cta", 'must be "waitlist" or "goal"');
   const benefits = object(root.benefits, "benefits", ["heading", "items"]);
+
+  const parseSteps = () => {
+    const h = object(root.howItWorks, "howItWorks", ["heading", "steps"]);
+    return {
+      heading: text(h.heading, "howItWorks.heading"),
+      steps: list(h.steps, "howItWorks.steps").map((v, i) => {
+        const st = object(v, `howItWorks.steps[${i}]`, ["title", "body"]);
+        return { title: text(st.title, `howItWorks.steps[${i}].title`), body: text(st.body, `howItWorks.steps[${i}].body`) };
+      }),
+    };
+  };
+  const parseExamples = () => {
+    const e = object(root.examples, "examples", ["heading", "items", "note"]);
+    return {
+      heading: text(e.heading, "examples.heading"),
+      note: text(e.note, "examples.note"),
+      items: list(e.items, "examples.items").map((v, i) => {
+        const it = object(v, `examples.items[${i}]`, ["monthly", "yearly"]);
+        return { monthly: num(it.monthly, `examples.items[${i}].monthly`), yearly: num(it.yearly, `examples.items[${i}].yearly`) };
+      }),
+    };
+  };
 
   return {
     slug,
@@ -84,6 +123,7 @@ export function parseLandingPage(raw: unknown, file: string): LandingPage {
       subtext: text(hero.subtext, "hero.subtext"),
       ctaLabel: text(hero.ctaLabel, "hero.ctaLabel"),
       note: hero.note === undefined ? undefined : text(hero.note, "hero.note"),
+      cta: hero.cta === "goal" ? "goal" : "waitlist",
     },
     benefits: {
       heading: text(benefits.heading, "benefits.heading"),
@@ -102,5 +142,16 @@ export function parseLandingPage(raw: unknown, file: string): LandingPage {
         answer: text(faq.answer, `faqs[${index}].answer`),
       };
     }),
+    facts: root.facts === undefined ? undefined : list(root.facts, "facts").map((v, i) => text(v, `facts[${i}]`)),
+    howItWorks: root.howItWorks === undefined ? undefined : parseSteps(),
+    examples: root.examples === undefined ? undefined : parseExamples(),
+    faqGroups:
+      root.faqGroups === undefined
+        ? undefined
+        : list(root.faqGroups, "faqGroups").map((v, i) => {
+            const g = object(v, `faqGroups[${i}]`, ["heading", "items"]);
+            return { heading: text(g.heading, `faqGroups[${i}].heading`), items: faqItems(g.items, `faqGroups[${i}].items`) };
+          }),
+    finalCtaTitle: root.finalCtaTitle === undefined ? undefined : text(root.finalCtaTitle, "finalCtaTitle"),
   };
 }
