@@ -11,11 +11,11 @@ type FinalCtaProps = {
 
 export function FinalCta({
   title = "Start with the cushion you want.",
-  action = <WaitlistButton />,
+  action = <WaitlistButton trackId="final_join_waitlist" />,
   note = "Free while in beta. Leave anytime.",
 }: FinalCtaProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-forest-900 text-cream-100">
+    <section data-section="final_cta" className="relative isolate overflow-hidden bg-forest-900 text-cream-100">
       <ContourField />
       <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-28 text-center md:py-36">
         <p className="kicker text-sage-300">Early access</p>

@@ -4,50 +4,61 @@ import { useState, type FormEvent } from "react";
 import { Button, type ButtonSize, type ButtonVariant } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { isValidEmail } from "@/lib/email";
+import { pixelLead, track } from "@/lib/tracking";
 
 type WaitlistButtonProps = {
   label?: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Unique name for this button in tracking. */
+  trackId?: string;
 };
 
 /** The "Join the waitlist" button and the popup it opens. Nothing is sent anywhere: this is a demo. */
-export function WaitlistButton({ label = "Join the waitlist", variant = "cream", size = "md" }: WaitlistButtonProps) {
+export function WaitlistButton({ label = "Join the waitlist", variant = "cream", size = "md", trackId = "join_waitlist" }: WaitlistButtonProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant={variant} size={size} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <Button variant={variant} size={size} aria-haspopup="dialog" data-track={trackId} onClick={() => { track("waitlist_open", { target: trackId }); setOpen(true); }}>
         {label}
       </Button>
-      {open ? <WaitlistDialog onClose={() => setOpen(false)} /> : null}
+      {open ? <WaitlistDialog trackId={trackId} onClose={() => setOpen(false)} /> : null}
     </>
   );
 }
 
-function WaitlistDialog({ onClose }: { onClose: () => void }) {
+function WaitlistDialog({ onClose, trackId }: { onClose: () => void; trackId: string }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [joined, setJoined] = useState<string | null>(null);
 
+  function close(how: string) {
+    track("waitlist_close", { target: trackId, how, joined: joined !== null });
+    onClose();
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isValidEmail(email)) {
+      track("waitlist_submit", { target: trackId, valid: false, reason: "invalid_email" });
       setError("Please enter a valid email address.");
       return;
     }
     setError("");
+    track("waitlist_submit", { target: trackId, valid: true });
+    pixelLead(5, "waitlist");
     setJoined(email.trim());
   }
 
   return (
-    <Modal open onClose={onClose} title={joined ? "You're on the list" : "Join the waitlist"}>
+    <Modal open onClose={(reason) => close(reason ?? "close_button")} title={joined ? "You're on the list" : "Join the waitlist"}>
       {joined ? (
         <>
           <p className="text-[15px] leading-relaxed text-ink-600">
             We&apos;ll email <span className="font-medium text-ink-900">{joined}</span> when Larch opens.
           </p>
           {/* The form is gone, so put focus on the only action left. */}
-          <Button className="mt-8" full onClick={onClose} autoFocus>
+          <Button className="mt-8" full onClick={() => close("done")} autoFocus>
             Done
           </Button>
         </>

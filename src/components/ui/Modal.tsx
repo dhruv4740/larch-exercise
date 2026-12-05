@@ -8,7 +8,7 @@ const FOCUSABLE =
 
 type ModalProps = {
   open: boolean;
-  onClose: () => void;
+  onClose: (reason?: string) => void;
   /** Shown as the popup's heading and read out by screen readers. */
   title: string;
   children: ReactNode;
@@ -40,7 +40,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        onCloseRef.current();
+        onCloseRef.current("escape");
         return;
       }
       if (event.key !== "Tab") return;
@@ -74,7 +74,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
       <div
         aria-hidden="true"
         className="absolute inset-0 animate-fade-in bg-forest-950/70 backdrop-blur-[3px]"
-        onClick={() => onCloseRef.current()}
+        onClick={() => onCloseRef.current("backdrop")}
       />
       <div
         ref={panelRef}
@@ -90,7 +90,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
         <div className="mt-2">{children}</div>
         <button
           type="button"
-          onClick={() => onCloseRef.current()}
+          onClick={() => onCloseRef.current("close_button")}
           aria-label="Close"
           className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-ink-600 transition-colors hover:bg-ink-900/5 focus-visible:outline-2 focus-visible:outline-forest-700"
         >

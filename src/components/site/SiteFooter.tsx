@@ -3,10 +3,10 @@ import { LarchMark } from "@/components/site/LarchMark";
 import { site } from "@/config/site";
 
 const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/lp/students", label: "For students" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/", label: "Home", track: "footer_home" },
+  { href: "/#how-it-works", label: "How it works", track: "footer_how_it_works" },
+  { href: "/lp/students", label: "For students", track: "footer_for_students" },
+  { href: "/#faq", label: "FAQ", track: "footer_faq" },
 ];
 
 export function SiteFooter() {
@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className="bg-forest-950 text-cream-100">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.3fr_1fr]">
         <div>
-          <Link href="/" aria-label="Larch home" className="inline-flex items-center gap-2">
+          <Link href="/" data-track="logo_footer" aria-label="Larch home" className="inline-flex items-center gap-2">
             <LarchMark className="h-6 w-6 text-sage-300" />
             <span className="font-display text-[26px] leading-none text-cream-50">larch</span>
           </Link>
@@ -25,7 +25,7 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-3 text-sm text-cream-100/75">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="transition-colors hover:text-cream-50">
+                <Link href={link.href} data-track={link.track} className="transition-colors hover:text-cream-50">
                   {link.label}
                 </Link>
               </li>

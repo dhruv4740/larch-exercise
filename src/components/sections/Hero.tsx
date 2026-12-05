@@ -14,7 +14,7 @@ type HeroProps = {
 /** The dark opening section every page starts with. Text arrives in order; the button comes last. */
 export function Hero({ kicker, headline, subtext, action, note }: HeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-forest-900 text-cream-100">
+    <section data-section="hero" className="relative isolate overflow-hidden bg-forest-900 text-cream-100">
       <ContourField />
       <div className="relative mx-auto flex min-h-[min(100svh,56rem)] max-w-3xl flex-col items-center justify-center px-6 pb-20 pt-32 text-center">
         <p className="kicker animate-arrive text-sage-300">{kicker}</p>

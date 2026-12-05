@@ -39,7 +39,7 @@ export default function HomePage() {
         kicker="Savings on autopilot"
         headline="Save the extra. Keep the cushion."
         subtext="Larch watches your checking account and moves what you don't need into savings, while always keeping the cushion you choose."
-        action={<WaitlistButton />}
+        action={<WaitlistButton trackId="hero_join_waitlist" />}
         note="No new bank. Pause anytime."
       />
       <HowItWorks />

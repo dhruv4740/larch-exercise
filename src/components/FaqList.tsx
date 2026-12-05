@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { track } from "@/lib/tracking";
 
 export type Faq = { question: string; answer: string };
 
@@ -26,7 +27,13 @@ export function FaqList({ items }: { items: Faq[] }) {
                 type="button"
                 aria-expanded={open}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(open ? null : index)}
+                onClick={() => {
+                  track(open ? "faq_close" : "faq_open", {
+                    target: item.question.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60),
+                    question: item.question,
+                  });
+                  setOpenIndex(open ? null : index);
+                }}
                 className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-700"
               >
                 {item.question}

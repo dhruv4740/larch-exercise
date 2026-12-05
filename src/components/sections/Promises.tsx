@@ -8,7 +8,7 @@ const PROMISES = [
 
 export function Promises() {
   return (
-    <section className="bg-forest-900 text-cream-100">
+    <section data-section="promises" className="bg-forest-900 text-cream-100">
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <SectionHeading tone="dark" kicker="Our promises" title="Your money, your rules." className="max-w-2xl" />
         <ul className="mt-16 grid gap-px overflow-hidden rounded-3xl bg-cream-100/10 md:grid-cols-3">
