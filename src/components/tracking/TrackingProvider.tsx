@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { loadPixels, pixelPageView, startSession, track } from "@/lib/tracking";
 
 const slug = (s: string) =>
@@ -20,6 +20,7 @@ function sectionName(el: Element | null): string | undefined {
 /** Starts the session, loads pixels and logs page views, clicks, scroll depth and section views. */
 export function TrackingProvider() {
   const pathname = usePathname();
+  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
     startSession();
@@ -57,8 +58,12 @@ export function TrackingProvider() {
 
   // Per page view: page_view, scroll depth, section views.
   useEffect(() => {
-    track("page_view", { target: pathname, title: document.title });
-    pixelPageView();
+    // StrictMode runs effects twice in dev: log each path change once.
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      track("page_view", { target: pathname, title: document.title });
+      pixelPageView();
+    }
 
     const fired = new Set<number>();
     function onScroll() {
