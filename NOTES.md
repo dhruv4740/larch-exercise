@@ -77,7 +77,7 @@ SEO here means ranking in classic search. GEO (generative engine optimisation) m
 **Search engines**
 
 - **Google Search Console.** The site is verified with an HTML file in `public/`. The sitemap has been submitted; Google read it and found 3 pages. Indexing requests hit the daily quota, so they can be retried tomorrow; the sitemap already queues the pages.
-- **Bing Webmaster Tools.** Verified with the `msvalidate.01` meta tag in `layout.tsx`, and the sitemap is submitted. Bing's index also powers ChatGPT search and Copilot, which matters for GEO.
+- **Bing Webmaster Tools.** Verified with the `msvalidate.01` meta tag in `layout.tsx`. The sitemap is submitted, and `/` and `/lp/goals` went in through URL Submission. Bing's index also powers ChatGPT search and Copilot, which matters for GEO.
 - Vercel only adds `noindex` to preview deployments. The production URL has no `X-Robots-Tag` and no robots meta tag, so it's indexable.
 
 **Speed**
