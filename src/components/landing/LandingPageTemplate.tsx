@@ -17,10 +17,10 @@ export function LandingPageTemplate({ page }: { page: LandingPage }) {
     goal ? <GoalButton label={label} trackId={`${page.slug}_${id}_set_goal`} /> : <WaitlistButton label={label} trackId={`${page.slug}_${id}_join_waitlist`} />;
   return (
     <>
-      <nav aria-label="Breadcrumb" className="bg-cream-50 text-xs text-ink-600">
+      <nav aria-label="Breadcrumb" className="absolute inset-x-0 top-20 z-30 text-xs text-sage-300">
         <ol className="mx-auto flex max-w-6xl items-center gap-2 px-6 py-3">
           <li>
-            <Link href="/" data-track="breadcrumb_home" className="underline-offset-2 hover:underline">
+            <Link href="/" data-track="breadcrumb_home" className="text-cream-100 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-lime-200">
               Home
             </Link>
           </li>
